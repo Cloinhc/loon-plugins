@@ -1,0 +1,31 @@
+#!name=中国电信净化
+#!desc=拦截开屏广告与欢迎动画，删除首页精选广告、横幅、信息流营销卡片、弹窗与 AI 营销卡片；「我的」页卡片与底栏可开关净化。功能入口（查账单、客服、钱包等）保留不动。
+#!author=cloinhc
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChinaTelecom.png
+#!tag=去广告, 中国电信
+#!date=2026-12-10
+#!version=3.0.1
+
+[Argument]
+aiCard = switch,true,tag=[首页] 删除 AI 营销卡片,desc=关闭则保留首页 AI 卡片
+feedClean = switch,true,tag=[首页] 信息流净化,desc=删除首页下方充话费/积分好礼等营销卡片信息流
+myClean = switch,false,tag=[我的] 营销卡片净化,desc=删除「我的」页权益/家庭/云盘/出行/彩铃/生活/直播卡片
+hideLifeTab = switch,false,tag=[底栏] 隐藏星播客,desc=隐藏底栏「星播客/生活」入口
+
+[Rule]
+DOMAIN, ad.21cn.com, REJECT
+DOMAIN, ad.k.21cn.com, REJECT
+DOMAIN, admarket.21cn.com, REJECT
+DOMAIN, adshows.21cn.com, REJECT
+IP-CIDR, 122.229.8.47/32, REJECT, no-resolve
+IP-CIDR, 122.229.29.89/32, REJECT, no-resolve
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/cloud\.189\.cn\/include\/splash\//i then reject(404)
+request if ${url} ~= /^https?:\/\/zt-app\.go189\.cn\/zt-app\/welcome\/.*?Animation/i then reject_img(200)
+
+[Script]
+http-response ^https?:\/\/appgo(ad)?(sz|hd)\.189\.cn\/(query\/(queryHomepageMarketingFloor|bulletTips|queryHomepageAICard|getFeedList|queryMy(Privilege|Family|Storage|AiRingtone|Life)Card|myTravelCardNew|myLiveCard)|query\/tablebar\/queryTablebar) script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/china-telecom-clean.js, requires-body=true, timeout=10, argument=aiCard={aiCard};feedClean={feedClean};myClean={myClean};hideLifeTab={hideLifeTab}, tag=中国电信净化
+
+[MitM]
+hostname = cloud.189.cn, zt-app.go189.cn, appgoadsz.189.cn, appgoadhd.189.cn, appgosz.189.cn, appgohd.189.cn

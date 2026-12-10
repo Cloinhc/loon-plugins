@@ -1,0 +1,22 @@
+#!name=中国电信净化
+#!desc=拦截中国电信 App 开屏广告、欢迎动画与 21cn 广告域名。深度净化（首页轮播/横幅/弹窗）需抓包数据后升级。
+#!author=凯
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChinaTelecom.png
+#!tag=去广告, 中国电信
+#!date=2026-12-10
+#!version=1.0.0
+
+[Rule]
+DOMAIN, ad.21cn.com, REJECT
+DOMAIN, ad.k.21cn.com, REJECT
+DOMAIN, admarket.21cn.com, REJECT
+DOMAIN, adshows.21cn.com, REJECT
+IP-CIDR, 122.229.8.47/32, REJECT, no-resolve
+IP-CIDR, 122.229.29.89/32, REJECT, no-resolve
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/cloud\.189\.cn\/include\/splash\//i then reject(404)
+request if ${url} ~= /^https?:\/\/zt-app\.go189\.cn\/zt-app\/welcome\/.*?Animation/i then reject_img(200)
+
+[MitM]
+hostname = cloud.189.cn, zt-app.go189.cn

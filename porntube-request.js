@@ -1,0 +1,3 @@
+/* porntube-request.js - Build 2026-08-31 15:41:08 */
+/* 原作者：Yu9191 / ios151，移植自已失效的 Rewrite 仓库，2026-12-15 由 Hayes 从 Loon 缓存导出 */
+!function(){"use strict";!function(){if("OPTIONS"===($request.method||"").toUpperCase())return void $done({});const e=$request.headers||{},t=$request.body||"";let o="";try{const e=JSON.parse(t);e&&"string"==typeof e.url&&(o=e.url)}catch{}o&&(e["X-PT-Route"]=o);const r=e.Authorization||e.authorization||"";(/^Bearer\s*$/i.test(r)||/^Bearer\s+ufd$/i.test(r)||r.length<20)&&(delete e.Authorization,delete e.authorization),delete e?.Host,delete e?.[":authority"],delete e?.["Content-Length"],delete e?.["content-length"],$done({headers:e})}()}();

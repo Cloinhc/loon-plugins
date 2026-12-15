@@ -1,6 +1,6 @@
 #!name=UC浏览器去广告
-#!desc=拦截 UC 浏览器广告/追踪域名（规则摘自 fmz200 广告拦截合集，2026-12-15 移植）
-#!author=fmz200（移植存档：cloinhc）
+#!desc=拦截 UC 浏览器广告/追踪域名
+#!author=cloinhc
 #!homepage=https://github.com/Cloinhc/loon-plugins
 
 [Rule]

@@ -10,10 +10,8 @@ Hayes 的 Loon 插件合集
 | 蔚来签到 | NIO.lpx | 每日 08:40 自动签到与惊喜商城（QX 脚本转换） | https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/NIO.lpx |
 | porntube VIP 解锁 | Porntube.lpx | 原作者 Yu9191，原仓库已失效，移植存档 | https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/Porntube.lpx |
 | UC浏览器去广告 | UCBrowser.lpx | UC 浏览器广告/追踪域名拦截 | https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/UCBrowser.lpx |
+| 美团去广告精简稳定版 | Meituan.lpx | 原作者 nono，cloinhc 备份，来源 Xiang-0925/Loon-Plugins | https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/Meituan.lpx |
 
 ## 脚本文件（插件自动调用，不用单独导入）
-
 - china-telecom-clean.js — 中国电信净化的脚本
 - gqsh-loon.js — 锅圈签到的 Loon 适配脚本
-- nio-loon.js — 蔚来签到的 Loon 适配脚本
-- porntube-request.js / porntube.js / porntube-frontend.js — porntube 插件的脚本（原作者 Yu9191）

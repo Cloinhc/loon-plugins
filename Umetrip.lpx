@@ -1,6 +1,6 @@
 #!name = 航旅纵横去广告精简
 #!desc = 航旅纵横（Umetrip）：动态页榜单+航班详情保险/点评只拦对应请求（查航班照常）；经验页广场+点评榜整个拦掉；首页/我的页面精简（去机票直销卡片、发现目的地、本地服务、新人券包等）；拦统计与开屏广告域名。
-#!author = nono、杏九（cloinhc 备份）
+#!author = @nono、@杏九 (移植存档: cloinhc)
 #!original = 首页/我的精简部分来自 xingjiu29/Umetrip（规则参考 zirawell/Ad-Cleaner）
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg
 #!loon_version = 3.5.3(1014)

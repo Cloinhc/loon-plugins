@@ -1,6 +1,6 @@
 #!name=美团去广告精简稳定版
 #!desc=纯 jq 精简，无外部脚本，与 niu93 脚本版等效：开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页会员惊喜日横幅与红色皮肤。
-#!author=@nono (移植存档: cloinhc)
+#!author=nono（移植存档：cloinhc）
 #!tag=去广告
 #!loon_version=3.5.1(998)
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/80/20/62802016-bc1a-c053-2032-b16805d631d6/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/256x256bb.jpg

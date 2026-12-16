@@ -1,6 +1,6 @@
 # loon-plugins
 
-Hayes 的 Loon 插件合集
+cloinhc 的 Loon 插件合集
 
 ## 插件索引
 | 插件 | 文件 | 说明 | 导入链接 |

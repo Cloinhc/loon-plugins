@@ -5,7 +5,7 @@
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg
 #!loon_version = 3.5.3(1014)
 #!tag = 去广告
-#!date = 2026-12-15
+#!date = 2026-12-16
 
 # 本插件由两部分合并（2026-12-11），全部使用 Loon 3.5.1+ 新版语法：
 # A. nono：动态页榜单、航班详情补充模块、经验页拦截（抓包 830/836 实测）

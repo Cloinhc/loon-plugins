@@ -1,0 +1,8 @@
+#!name=MitM 排除 GitHub
+#!desc=让 raw.githubusercontent.com 不被 MitM 解密，解决 MiraPlay 拉 CatPaw 源仓库报证书验证失败。装上启用即可，不用关 MitM。
+#!author=cloinhc
+#!tag=工具
+#!date=2026-12-18
+
+[MitM]
+hostname = -raw.githubusercontent.com

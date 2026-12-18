@@ -4,6 +4,7 @@
 #!homepage=https://github.com/ZenmoFeiShi/Qx
 #!tag=去广告, 腾讯视频
 #!date=2026-12-18
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/35/aa/50/35aa50bd-6472-0c47-0617-f5e724cdd90a/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/512x512bb.jpg
 
 [Rule]
 DOMAIN,iacc.stgw.qq.com,REJECT

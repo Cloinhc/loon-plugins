@@ -3,6 +3,7 @@
 #!author=cloinhc
 #!tag=工具
 #!date=2026-12-18
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/GitHub.png
 
 [MitM]
 hostname = -raw.githubusercontent.com

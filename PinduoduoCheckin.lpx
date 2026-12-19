@@ -10,7 +10,7 @@
 getCK = switch,true,tag=获取 CK,desc=打开拼多多时抓取登录凭证；抓到后可关掉，签到照常
 
 [Script]
-http-request ^https:\/\/(m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\/ script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/pdd-loon.js, requires-body=false, timeout=10, argument=getCK={getCK}, tag=拼多多凭证抓取
+http-request ^https:\/\/(m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\/ script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/pdd-loon.js, requires-body=false, timeout=10, enabled={getCK}, tag=拼多多凭证抓取
 cron "18 8 * * *" script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/pdd-loon.js, timeout=60, tag=拼多多打卡
 
 [MitM]

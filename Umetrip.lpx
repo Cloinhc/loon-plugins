@@ -1,43 +1,15 @@
-#!name = 航旅纵横去广告精简
-#!desc = 航旅纵横（Umetrip）：动态页榜单+航班详情保险/点评只拦对应请求（查航班照常）；经验页广场+点评榜整个拦掉；首页/我的页面精简（去机票直销卡片、发现目的地、本地服务、新人券包等）；拦统计与开屏广告域名。
+#!name = 航旅纵横精简 · SNS 域名拦截 V2
+#!desc = 拒绝 SNS 两个主机的全部连接，可能影响其他社交内容。替换旧版。
 #!author = nono、杏九（备份：cloinhc）
 #!original = 首页/我的精简部分来自 xingjiu29/Umetrip（规则参考 zirawell/Ad-Cleaner）
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg
 #!loon_version = 3.5.3(1014)
+#!date = 2026-12-17
 #!tag = 去广告
-#!date = 2026-12-16
-
-# 本插件由两部分合并（2026-12-11），全部使用 Loon 3.5.1+ 新版语法：
-# A. nono：动态页榜单、航班详情补充模块、经验页拦截（抓包 830/836 实测）
-# B. 杏九 xingjiu29/Umetrip：首页/我的页面精简、统计域名、开屏广告拦截
-# 两部分域名不重叠（A 走 umeflightstatus，B 走 bkclient/umerp/home/
-# umehome/sns/appmsg），互不冲突。唯一重叠是 sns：A 整条 REJECT 经验页，
-# B 脚本对 sns 的精简因此用不上（经验页保持整页空白）。若想改成精简保留
-# 经验页，删掉下面 [Rule] 里 sns 那条即可，B 的脚本会自动接管。
-
-# A1：动态页榜单 + 航班详情补充模块——按 rpid 只拦这两类请求
-# 数据在 umeflightstatus.umetrip.com 的 /gateway/api/umetrip/native，
-# protobuf 二进制，靠请求头 rpid 区分：
-#   1060060 = 动态页榜单（热门/风景/盘旋/延误/准点榜）
-#   1060069 = 航班详情补充模块（旅行综合险卡片、航班点评区、接送机/酒店卡）
-# 核心航班信息 1060029 不拦，查航班、日历、机场状态照常。
-# 不能整条 REJECT 该网关（会连带拦掉航班查询，2026-12-06 已验证）。
-# 脚本在请求发出前命中 rpid 直接回空响应，其他请求原样放行。
-
-# A2：经验页（广场 + 点评榜）——整个拦掉
-# 全走 sns.umetrip.com 的 /gateway/api/umetrip/native，整条 REJECT。
-# sns 只服务社交/经验内容，不含航班查询，拦掉不影响查航班。
-# 注意：底部“经验”按钮本身是 App 原生写死的，网络规则藏不了；点进去是空白。
-
-# B1：首页/我的页面精简——脚本解析 protobuf 回包，按分组删广告模块
-# （无行程机票直销卡片、发现目的地、本地服务标题、新人券包等），
-# 部分 rpid 直接回空。脚本走杏九 GitHub 地址，binary_body_mode 读二进制。
-
-# B2：统计域名 sensors/analytics 整条 REJECT。
-# B3：discardrp/startup 网关直接断开；oss 广告接口回空 JSON。
 
 [Rule]
-URL-REGEX,^https://sns\.umetrip\.com/gateway/api/umetrip/native,REJECT
+DOMAIN,sns.umetrip.com,REJECT
+DOMAIN,sns.umetrip.com.cn,REJECT
 DOMAIN,sensors.umetrip.com.cn,REJECT
 DOMAIN,analytics.umetrip.com,REJECT
 
@@ -46,8 +18,8 @@ request if ${url} ~= /^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/ap
 request if ${url} ~= /^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite/ then reject_dict(200)
 
 [Script]
-request if ${url} ~= /umeflightstatus\.umetrip\.com\/gateway\/api\/umetrip\/native/i then script("https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/umetrip-req-rank-v2.js") with tag="Umetrip-req-rank-v2", timeout=10
-response if ${url} ~= /^https?:\/\/(bkclient|umerp|home|umehome|sns|appmsg|airticket|hotel|train|car)\.umetrip\.com(\.cn)?\/gateway\/api\/umetrip\/native(?:\?.*)?$/i then script("https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/umetrip-trim.js") with tag="Umetrip-home-my-trim", timeout=30, requires_body=true, binary_body_mode=true
+request if ${url} ~= /^https?:\/\/umeflightstatus\.umetrip\.com(?::443)?\/gateway\/api\/umetrip\/native\/?(?:\?|$)/i then script("https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/umetrip-req-rank-v2.js") with tag="Umetrip-req-rank-v2", timeout=10
+response if ${url} ~= /^https?:\/\/(bkclient|umerp|home|umehome|appmsg|airticket|hotel|train|car)\.umetrip\.com(\.cn)?(?::443)?\/gateway\/api\/umetrip\/native(?:\?.*)?$/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/umetrip-trim.js") with tag="Umetrip-home-my-trim", timeout=30, requires_body=true, binary_body_mode=true
 
 [Mitm]
-hostname = umeflightstatus.umetrip.com, umerp.umetrip.com, umerp.umetrip.com.cn, home.umetrip.com, bkclient.umetrip.com.cn, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, umehome.umetrip.com, sns.umetrip.com, appmsg.umetrip.com, airticket.umetrip.com, hotel.umetrip.com, train.umetrip.com, car.umetrip.com
+hostname = umeflightstatus.umetrip.com, umerp.umetrip.com, umerp.umetrip.com.cn, home.umetrip.com, bkclient.umetrip.com.cn, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, umehome.umetrip.com, appmsg.umetrip.com, airticket.umetrip.com, hotel.umetrip.com, train.umetrip.com, car.umetrip.com

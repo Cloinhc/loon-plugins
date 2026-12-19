@@ -20,7 +20,7 @@ var $task = {
   }
 };
 // 获取 CK 开关：关时打开拼多多不抓凭证，签到照常
-if (typeof $request !== "undefined" && $request && typeof $argument !== "undefined" && $argument && ($argument.getCK === false || $argument.getCK === "false")) {
+if (typeof $request !== "undefined" && $request && typeof $argument !== "undefined" && /getCK=false/.test(String($argument))) {
   $done({});
 } else {
 $httpClient.get(

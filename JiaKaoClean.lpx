@@ -4,7 +4,7 @@
 #!tag=去广告, 驾考宝典
 #!date=2026-12-21
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/20/2e/da202e7d-e96f-5a68-eb1f-1685542761b1/ActivityIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg
-#!version=0.4.0
+#!version=0.5.0
 
 [Rule]
 DOMAIN,laofuzi.kakamobi.com,REJECT
@@ -16,7 +16,7 @@ DOMAIN,ssp.kakamobi.cn,REJECT
 request if ${url} ~= /^https?:\/\/squirrel\.kakamobi\.cn\/api\/open\/(recommend-goods|sales)\//i then reject(200, "{}")
 
 [Script]
-http-response ^https?:\/\/(swallow|whale)\.kakamobi\.cn\/api\/open\/(config|custom-config)\/ script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/jiakao-clean.js, requires-body=true, tag=驾考宝典底栏清理
+http-response ^https?:\/\/[^\/]*\.kakamobi\.cn\/api\/open\/[^?]*config script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/jiakao-clean.js, requires-body=true, tag=驾考宝典底栏清理
 
 [MitM]
-hostname = swallow.kakamobi.cn, whale.kakamobi.cn, squirrel.kakamobi.cn
+hostname = swallow.kakamobi.cn, whale.kakamobi.cn, squirrel.kakamobi.cn, pony.kakamobi.cn, jiakao-misc.kakamobi.cn

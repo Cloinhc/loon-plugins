@@ -1,15 +1,18 @@
 #!name=好游快爆去广告
-#!desc=拦好游快爆广告域名与穿山甲广告 SDK 备用域名。测试版解密其接口定位开屏下发。开屏缓存建议配合 Erosion 锁死。
+#!desc=拦好游快爆广告域名、穿山甲备用域名与开屏下发接口。需开 MitM 并信任证书。开屏缓存建议配合 Erosion 锁死。
 #!author=cloinhc
 #!tag=去广告, 好游快爆
 #!date=2026-12-20
-#!version=0.2.0
+#!version=0.3.0
 
 [Rule]
 DOMAIN,ad.3839.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/iapi\.ihykb\.com\/api\/(index\/launch|stat\/screenAd)(\?|$)/i then reject(200, "{}")
 
 [MitM]
 hostname = iapi.ihykb.com, api.3839app.com

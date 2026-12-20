@@ -1,10 +1,10 @@
-// 驾考宝典配置清理：移除底部导航里的报名/直播课/消息/买车入口
+// 驾考宝典配置清理：移除底部导航里的直播课/消息/买车入口
 (function () {
   var body = $response.body;
   if (!body) { $done({}); return; }
   var obj;
   try { obj = JSON.parse(body); } catch (e) { $done({}); return; }
-  var banned = ['报名', '直播课', '消息', '买车'];
+  var banned = ['直播课', '消息', '买车'];
   function hit(v) {
     if (!v || typeof v !== 'object') return false;
     var vals = Object.keys(v).map(function (k) { return v[k]; });

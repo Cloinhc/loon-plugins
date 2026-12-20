@@ -1,10 +1,10 @@
 #!name=驾考宝典去广告
-#!desc=拦驾考宝典广告接口与推荐商品/横幅，清理底部报名/直播课/消息入口。需开 MitM 并信任证书，App 内关程序化广告。
+#!desc=拦驾考宝典广告接口与推荐商品/横幅，清理底部直播课/消息/买车入口。需开 MitM 并信任证书，App 内关程序化广告。
 #!author=cloinhc
 #!tag=去广告, 驾考宝典
 #!date=2026-12-21
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/20/2e/da202e7d-e96f-5a68-eb1f-1685542761b1/ActivityIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg
-#!version=0.5.0
+#!version=0.5.1
 
 [Rule]
 DOMAIN,laofuzi.kakamobi.com,REJECT

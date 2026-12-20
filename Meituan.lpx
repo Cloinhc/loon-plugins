@@ -1,10 +1,10 @@
 #!name=美团去广告精简稳定版
-#!desc=纯 jq 精简，无外部脚本，与 niu93 脚本版等效：开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页会员惊喜日横幅与红色皮肤。
+#!desc=纯 jq 精简，无外部脚本，与 niu93 脚本版等效：开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页会员惊喜日横幅与红色皮肤，酒店/机票/火车页只留搜索框。
 #!author=nono（备份：cloinhc）
 #!tag=去广告
 #!loon_version=3.5.1(998)
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/80/20/62802016-bc1a-c053-2032-b16805d631d6/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/256x256bb.jpg
-#!date=2026-12-16
+#!date=2026-12-19
 
 [Rule]
 DOMAIN,shark-mt.meituan.com,REJECT
@@ -65,5 +65,14 @@ response if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/
 response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword/i then response.json.jq(`if (.searchIntroduceResponse|type)=="object" then .searchIntroduceResponse |= ((if (.defaultWordRes|type)=="object" and (.defaultWordRes.defaultWordItems|type)=="array" then .defaultWordRes.defaultWordItems=[] else . end) | (if (.HotWordInfos|type)=="array" then .HotWordInfos=[] else . end)) else . end`)
 response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\//i then response.json.jq(`if (.data|type)=="object" then .data |= ((if (.segmentsV2|type)=="array" then .segmentsV2 |= map(if (type=="object") and (.hotwordSegments|type)=="array" then (.hotwordSegments |= map(select((type!="object") or ((.pageName as $n | ["EntranceHotwordsV2Hotwords","EntranceHotwordsV2ContentCard"] | index($n)) == null)))) | select(.hotwordSegments|length>0) else . end) else . end) | (if (.aiSearchBubble|type)=="object" and (.aiSearchBubble.bubbleTexts|type)=="array" then .aiSearchBubble.bubbleTexts=[] else . end)) else . end`)
 
+request if ${url} ~= /^https:\/\/apihotel\.meituan\.com\/channel\/strategic\/adBanner/i then reject(200, "{\"successful\":true,\"code\":\"20000\",\"message\":\"OK\",\"data\":{\"bizType\":\"1\",\"subBizType\":\"1001\",\"adMode\":\"1\",\"adInfos\":[]}}")
+request if ${url} ~= /^https:\/\/apihotel\.meituan\.com\/api\/altas\/delivery\/queryTrafficDiscountInfo/i then reject(200, "{\"status\":0,\"message\":\"成功\",\"data\":{\"code\":401,\"message\":\"结果为空\",\"deliveryBasicInfo\":{},\"deliveryContentList\":[]}}")
+request if ${url} ~= /^https:\/\/apihotel\.meituan\.com\/channel\/strategic\/bottom-bar\/assist/i then reject(200, "{\"successful\":true,\"code\":\"20000\",\"message\":\"OK\",\"data\":{}}")
+response if ${url} ~= /^https:\/\/apihotel\.meituan\.com(?::443)?\/naruto\/hotel\/core\/router\/poiinfo\/?(?:\?|$)/i && ${response.status} == 200 then response.json.jq(`if (.results?|type)=="array" then .results |= map(if (try (.data.data|type) catch null)=="object" then .data.data |= ((if (.navigation?|type)=="object" then del(.navigation.liveInfo) else . end) | (if .im.title?=="问一问" then del(.im) else . end)) else . end) else . end`)
+
+[Script]
+request if ${url} ~= /^https:\/\/apihotel\.meituan\.com\/channel\/homepage\/(accommodation|traffic)/i then script("https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan-travel-req.js") with tag="MeituanTravelReq", timeout=10, requires_body=true
+response if ${url} ~= /^https:\/\/apihotel\.meituan\.com\/channel\/homepage\/(accommodation|traffic)/i then script("https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan-travel-trim.js") with tag="MeituanTravelTrim", timeout=10, requires_body=true
+
 [Mitm]
-hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com
+hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, apihotel.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com

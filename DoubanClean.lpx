@@ -4,7 +4,7 @@
 #!tag=去广告, 豆瓣
 #!date=2026-12-20
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DouBan.png
-#!version=0.1.0
+#!version=0.1.1
 
 [Rule]
 DOMAIN,ad.doubanio.com,REJECT
@@ -13,7 +13,7 @@ DOMAIN,erebor.douban.com,REJECT
 
 [Rewrite]
 request if ${url} ~= /^https?:\/\/(api|frodo)\.douban\.com\/(api\/)?v2\/(app_ads|home_ads)(\/|\?|$)/i then reject(200, "{}")
-request if ${url} ~= /^https?:\/\/frodo\.douban\.com\/api\/v2\/(erebor\/feed_ad|movie\/ad)(\?|$)/i then reject(200, "{}")
+request if ${url} ~= /^https?:\/\/frodo\.douban\.com\/api\/v2\/(erebor\/feed_ad|movie\/ad)(\?|$)/i then reject(404)
 request if ${url} ~= /^https?:\/\/api\.douban\.com\/b[^\/]*\/common_ads\?/i then reject(200, "{}")
 
 [MitM]

@@ -4,7 +4,7 @@
   if (!body) { $done({}); return; }
   var obj;
   try { obj = JSON.parse(body); } catch (e) { $done({}); return; }
-  var bad = /(^|_)(ad|ads|splash|screen_?ad|popup|pop_?ad|banner_?ad|advert)(_|$)/i;
+  var bad = /(ad|ads|splash|screen|popup|advert|kaiping|open_?ad)/i;
   function clean(o) {
     if (Array.isArray(o)) {
       return o.map(clean).filter(function (v) { return v !== null; });

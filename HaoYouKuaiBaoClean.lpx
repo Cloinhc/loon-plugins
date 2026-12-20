@@ -1,21 +1,26 @@
 #!name=好游快爆去广告
-#!desc=拦好游快爆广告域名、穿山甲备用域名，并清理接口响应里的广告字段。需开 MitM 并信任证书。开屏缓存建议配合 Erosion 锁死。
+#!desc=拦好游快爆广告域名、穿山甲备用域名，清理启动配置里的开屏广告字段，好游快爆域名走直连。需开 MitM 并信任证书。
 #!author=cloinhc
 #!tag=去广告, 好游快爆
 #!date=2026-12-20
-#!version=0.4.0
+#!version=0.5.0
 
 [Rule]
 DOMAIN,ad.3839.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+DOMAIN-SUFFIX,ihykb.com,DIRECT
+DOMAIN-SUFFIX,3839.com,DIRECT
+DOMAIN-SUFFIX,3839app.com,DIRECT
+DOMAIN-SUFFIX,3839pic.com,DIRECT
+DOMAIN-SUFFIX,3839video.com,DIRECT
 
 [Rewrite]
 request if ${url} ~= /^https?:\/\/iapi\.ihykb\.com\/api\/stat\/screenAd(\?|$)/i then reject(200, "{}")
 
 [Script]
-http-response ^https?:\/\/iapi\.ihykb\.com\/(api\/(index\/(launch|home|homeTop)|user\/globalOption)|cdn\/setting-(global|entry)[^\/]*\.html) script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/haoyou-clean.js, requires-body=true, tag=好游快爆广告字段清理
+http-response ^https?:\/\/iapi\.ihykb\.com\/(api\/(index\/launch|user\/globalOption)|cdn\/setting-(global|entry)[^\/]*\.html) script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/haoyou-clean.js, requires-body=true, tag=好游快爆开屏字段清理
 
 [MitM]
 hostname = iapi.ihykb.com, api.3839app.com

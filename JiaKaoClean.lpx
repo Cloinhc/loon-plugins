@@ -1,0 +1,12 @@
+#!name=驾考宝典去广告
+#!desc=拦驾考宝典广告域名。需开 MitM 并信任证书，App 内关程序化广告。
+#!author=cloinhc
+#!tag=去广告, 驾考宝典
+#!date=2026-12-21
+#!version=0.1.0
+
+[Rule]
+DOMAIN,laofuzi.kakamobi.com,REJECT
+
+[MitM]
+hostname = *.kakamobi.cn, *.kakamobi.com, *.mucang.cn

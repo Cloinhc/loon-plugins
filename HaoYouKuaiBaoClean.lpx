@@ -1,20 +1,15 @@
 #!name=好游快爆去广告
-#!desc=拦好游快爆广告域名、穿山甲备用域名与开屏下发接口，好游快爆域名走直连。需开 MitM 并信任证书。开屏缓存建议配合 Erosion 锁死。
+#!desc=拦好游快爆广告域名、穿山甲备用域名与开屏下发接口。需开 MitM 并信任证书。开屏缓存建议配合 Erosion 锁死。
 #!author=cloinhc
 #!tag=去广告, 好游快爆
 #!date=2026-12-20
-#!version=0.6.0
+#!version=0.7.0
 
 [Rule]
 DOMAIN,ad.3839.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
-DOMAIN-SUFFIX,ihykb.com,DIRECT
-DOMAIN-SUFFIX,3839.com,DIRECT
-DOMAIN-SUFFIX,3839app.com,DIRECT
-DOMAIN-SUFFIX,3839pic.com,DIRECT
-DOMAIN-SUFFIX,3839video.com,DIRECT
 
 [Rewrite]
 request if ${url} ~= /^https?:\/\/iapi\.ihykb\.com\/api\/(index\/launch|stat\/screenAd)(\?|$)/i then reject(200, "{}")

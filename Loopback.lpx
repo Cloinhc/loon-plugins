@@ -1,0 +1,14 @@
+#!name=远程回环
+#!desc=把 10.7.0.1 路由到 Tailscale 节点，经家里荣耀网关反射回本机，远程续签用。
+#!author=cloinhc
+#!version=1.0.0
+#!tag=续签
+#!date=2026-12-20
+
+[General]
+include-tun = 10.7.0.1/32
+ipv6-vif = off
+
+[Rule]
+DOMAIN-SUFFIX,tailscale.com,DIRECT
+IP-CIDR,10.7.0.1/32,Tailscale,no-resolve

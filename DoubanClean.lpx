@@ -3,8 +3,8 @@
 #!author=cloinhc
 #!tag=去广告, 豆瓣
 #!date=2026-12-20
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DouBan.png
-#!version=0.4.0
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/14/0e/18/140e18f7-5ee8-c1a5-a4af-7354c60ed86c/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg
+#!version=0.4.1
 
 [Rule]
 DOMAIN,ad.doubanio.com,REJECT

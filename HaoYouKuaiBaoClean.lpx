@@ -3,7 +3,8 @@
 #!author=cloinhc
 #!tag=去广告, 好游快爆
 #!date=2026-12-20
-#!version=0.7.0
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/88/ac/06/88ac0643-c648-eec2-9952-86d55dec6823/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg
+#!version=0.7.1
 
 [Rule]
 DOMAIN,ad.3839.com,REJECT

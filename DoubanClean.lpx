@@ -1,10 +1,10 @@
 #!name=豆瓣去广告
-#!desc=拦豆瓣广告域名与开屏广告接口。只解密 api.douban.com，frodo 不解密，避免详情与回复加载异常。需开 MitM 并信任证书。
+#!desc=测试版：解密 api 与 frodo 拦开屏/首页广告，不拦信息流 feed_ad，验证详情异常来源。需开 MitM 并信任证书。
 #!author=cloinhc
 #!tag=去广告, 豆瓣
 #!date=2026-12-20
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DouBan.png
-#!version=0.2.0
+#!version=0.3.0
 
 [Rule]
 DOMAIN,ad.doubanio.com,REJECT
@@ -12,8 +12,8 @@ DOMAIN,amonsul.douban.com,REJECT
 DOMAIN,erebor.douban.com,REJECT
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/api\.douban\.com\/(api\/)?v2\/(app_ads|home_ads)(\/|\?|$)/i then reject(200, "{}")
+request if ${url} ~= /^https?:\/\/(api|frodo)\.douban\.com\/(api\/)?v2\/(app_ads|home_ads)(\/|\?|$)/i then reject(200, "{}")
 request if ${url} ~= /^https?:\/\/api\.douban\.com\/b[^\/]*\/common_ads\?/i then reject(200, "{}")
 
 [MitM]
-hostname = api.douban.com
+hostname = api.douban.com, frodo.douban.com

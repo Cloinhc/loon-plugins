@@ -1,0 +1,55 @@
+#!name=国内短剧直连
+#!desc=红果、抖音、七猫、星芽、喜番、河马、火龙、好看、柚漫剧、围观等国内短剧相关域名走直连，不走代理。共 31 条规则。
+#!author=cloinhc
+#!tag=直连, 短剧
+#!date=2026-12-20
+#!version=1.0.0
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png
+
+[Rule]
+# 红果、抖音及弹幕
+DOMAIN-SUFFIX,fqnovel.com,DIRECT
+DOMAIN-SUFFIX,snssdk.com,DIRECT
+DOMAIN-SUFFIX,amemv.com,DIRECT
+DOMAIN-SUFFIX,douyin.com,DIRECT
+DOMAIN-SUFFIX,iesdouyin.com,DIRECT
+DOMAIN-SUFFIX,douyinvod.com,DIRECT
+DOMAIN-SUFFIX,douyinpic.com,DIRECT
+DOMAIN-SUFFIX,byteimg.com,DIRECT
+DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
+DOMAIN-SUFFIX,bytegecko.com,DIRECT
+DOMAIN-SUFFIX,bytednsdoc.com,DIRECT
+
+# 七猫
+DOMAIN-SUFFIX,qmplaylet.com,DIRECT
+DOMAIN-SUFFIX,wtzw.com,DIRECT
+
+# 星芽
+DOMAIN-SUFFIX,whjzjx.cn,DIRECT
+DOMAIN-SUFFIX,shytkjgs.com,DIRECT
+DOMAIN-SUFFIX,xingya.com.cn,DIRECT
+DOMAIN-SUFFIX,rongjuwh.cn,DIRECT
+
+# 喜番
+DOMAIN-SUFFIX,kuaishou.com,DIRECT
+DOMAIN-SUFFIX,adukwai.com,DIRECT
+
+# 河马
+DOMAIN-SUFFIX,zqqds.cn,DIRECT
+DOMAIN-SUFFIX,kuaikaw.cn,DIRECT
+DOMAIN-SUFFIX,cbread.cn,DIRECT
+
+# 火龙及弹幕
+DOMAIN-SUFFIX,kairos.qq.com,DIRECT
+DOMAIN-SUFFIX,video.qq.com,DIRECT
+DOMAIN-SUFFIX,manju.v.qq.com,DIRECT
+DOMAIN-SUFFIX,tc.qq.com,DIRECT
+DOMAIN-SUFFIX,qpic.cn,DIRECT
+
+# 好看、柚漫剧
+DOMAIN,sv.baidu.com,DIRECT
+DOMAIN,yo.baidu.com,DIRECT
+DOMAIN-SUFFIX,bdstatic.com,DIRECT
+
+# 围观
+DOMAIN-SUFFIX,9ddm.com,DIRECT

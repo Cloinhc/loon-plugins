@@ -1,9 +1,9 @@
 #!name=驾考宝典去广告
-#!desc=拦驾考宝典广告域名与推荐商品/横幅接口。需开 MitM 并信任证书，App 内关程序化广告。
+#!desc=拦驾考宝典广告域名与推荐商品/横幅接口，清理底部报名/直播课/消息入口。需开 MitM 并信任证书，App 内关程序化广告。
 #!author=cloinhc
 #!tag=去广告, 驾考宝典
 #!date=2026-12-21
-#!version=0.2.0
+#!version=0.3.0
 
 [Rule]
 DOMAIN,laofuzi.kakamobi.com,REJECT
@@ -11,6 +11,9 @@ DOMAIN,open-res.kakamobi.cn,REJECT
 
 [Rewrite]
 request if ${url} ~= /^https?:\/\/squirrel\.kakamobi\.cn\/api\/open\/(recommend-goods|sales)\//i then reject(200, "{}")
+
+[Script]
+http-response ^https?:\/\/(swallow|whale)\.kakamobi\.cn\/api\/open\/(config|custom-config)\/ script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/jiakao-clean.js, requires-body=true, tag=驾考宝典底栏清理
 
 [MitM]
 hostname = *.kakamobi.cn, *.kakamobi.com, *.mucang.cn

@@ -1,0 +1,14 @@
+#!name=高德地图签到
+#!desc=由 cc166 的脚本转换：每日 00:01 高德打车签到。打开高德地图 App → 打车 → 福利中心抓取凭据。需开 MitM 并信任证书。
+#!author=cloinhc
+#!tag=签到, 高德地图
+#!date=2026-12-22
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Amap.png
+#!version=1.0.0
+
+[Script]
+http-response ^https?:\/\/(m5(|-zb)|dache)\.amap\.com\/(ws\/yuece\/(act|openapi\/activity\/current)\/query|common\/(alipaymini|wxmini)\?_ENCRYPT=) script-path=https://gist.githubusercontent.com/cc166/e00ce5690861f2d9896b404c5cfbe810/raw/ampDache.js, requires-body=true, timeout=10, tag=高德凭证抓取
+cron "1 0 * * *" script-path=https://gist.githubusercontent.com/cc166/e00ce5690861f2d9896b404c5cfbe810/raw/ampDache.js, timeout=200, tag=高德地图签到
+
+[MitM]
+hostname = *.amap.com

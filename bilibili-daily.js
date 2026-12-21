@@ -464,7 +464,8 @@ async function coin() {
 					...baseHeaders,
 					'accept-encoding': 'gzip, deflate, br',
 					'content-type': 'application/x-www-form-urlencoded',
-					'app-key': 'iphone'
+					'referer': 'https://www.bilibili.com/',
+					'origin': 'https://www.bilibili.com'
 				},
 				body: $.queryStr(body)
 			}
@@ -701,7 +702,8 @@ async function vipExtraEx() {
 		url: "https://api.bilibili.com/x/vip/experience/add",
 		headers: {
 			'accept': 'application/json, text/plain, */*',
-			'app-key': 'iphone'
+			'referer': 'https://www.bilibili.com/',
+					'origin': 'https://www.bilibili.com'
 		},
 		body: $.queryStr(body)
 	}

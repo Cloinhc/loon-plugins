@@ -4,10 +4,13 @@
 #!tag=签到, 锅圈食汇
 #!date=2026-12-14
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e2/b7/0a/e2b70ae0-5e8d-b5ad-5eff-841355475e9d/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg
-#!version=1.0.2
+#!version=1.0.3
+
+[Argument]
+getCK = switch,true,type=boolean,tag=获取 CK,desc=打开锅圈小程序时抓取登录凭证；抓到后可关掉，签到照常
 
 [Script]
-http-request ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/gqsh-loon.js, requires-body=false, timeout=10, tag=锅圈凭证抓取
+http-request ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/gqsh-loon.js, requires-body=false, timeout=10, enable={getCK}, tag=锅圈凭证抓取
 cron "20 8 * * *" script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/gqsh-loon.js, timeout=60, tag=锅圈签到与积分任务
 
 [MitM]

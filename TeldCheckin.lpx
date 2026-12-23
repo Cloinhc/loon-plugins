@@ -4,10 +4,13 @@
 #!tag=签到, 特来电
 #!date=2026-12-24
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6a/61/2c/6a612ca3-120d-b556-f7ad-ab5c925d4605/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/512x512bb.jpg
-#!version=1.0.2
+#!version=1.0.3
+
+[Argument]
+getCK = switch,true,type=boolean,tag=获取 CK,desc=打开特来电小程序签到页时抓取登录凭证；抓到后可关掉，签到照常
 
 [Script]
-http-request ^https?:\/\/sgi\.teld\.(cn|cc)\/api\/[Ii]nvoke script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/teld-loon.js, timeout=10, tag=特来电凭证抓取
+http-request ^https?:\/\/sgi\.teld\.(cn|cc)\/api\/[Ii]nvoke script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/teld-loon.js, timeout=10, enable={getCK}, tag=特来电凭证抓取
 cron "25 8 * * *" script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/teld-loon.js, timeout=120, tag=特来电签到
 
 [MitM]

@@ -1,15 +1,15 @@
 #!name=蔚来签到
-#!desc=由 ZenmoFeiShi 的 QX 脚本转换：每日 00:10 自动签到与惊喜商城。先打开蔚来 App 签到页抓取登录凭证，之后自动运行。需开 MitM 并信任证书。
+#!desc=由 ZenmoFeiShi 的 QX 脚本转换：每日 08:40 自动签到与惊喜商城。先打开蔚来 App 签到页抓取登录凭证，之后自动运行。需开 MitM 并信任证书。
 #!author=cloinhc
 #!tag=签到, 蔚来
 #!date=2026-12-14
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/03/68/c8/0368c8e5-4147-d62c-cbf9-c724aab76faf/AppIcon-0-0-1x_U007emarketing-0-0-0-6-0-0-0-85-220.png/512x512bb.jpg
-#!version=1.0.1
+#!version=1.0.2
 
 [Script]
 http-request ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/nio-loon.js, requires-body=false, timeout=10, tag=蔚来凭证抓取
 http-request ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/nio-loon.js, requires-body=false, timeout=10, tag=蔚来凭证抓取2
-cron "10 0 * * *" script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/nio-loon.js, timeout=60, tag=蔚来签到与惊喜商城
+cron "40 8 * * *" script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/nio-loon.js, timeout=60, tag=蔚来签到与惊喜商城
 
 [MitM]
 hostname = app.nio.com, gateway-front-external.nio.com

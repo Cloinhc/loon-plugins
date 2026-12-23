@@ -1,14 +1,14 @@
 #!name=锅圈食汇签到
-#!desc=由 ZenmoFeiShi 的 QX 脚本转换：每日 00:10 自动签到与积分任务。先打开锅圈小程序会员/签到页抓取登录凭证（会弹「登录凭证已保存」），之后自动运行。需开 MitM 并信任证书。
+#!desc=由 ZenmoFeiShi 的 QX 脚本转换：每日 08:20 自动签到与积分任务。先打开锅圈小程序会员/签到页抓取登录凭证（会弹「登录凭证已保存」），之后自动运行。需开 MitM 并信任证书。
 #!author=cloinhc
 #!tag=签到, 锅圈食汇
 #!date=2026-12-14
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e2/b7/0a/e2b70ae0-5e8d-b5ad-5eff-841355475e9d/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg
-#!version=1.0.1
+#!version=1.0.2
 
 [Script]
 http-request ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/gqsh-loon.js, requires-body=false, timeout=10, tag=锅圈凭证抓取
-cron "10 0 * * *" script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/gqsh-loon.js, timeout=60, tag=锅圈签到与积分任务
+cron "20 8 * * *" script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/gqsh-loon.js, timeout=60, tag=锅圈签到与积分任务
 
 [MitM]
 hostname = apigw.zzgqsh.com

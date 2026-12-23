@@ -1,17 +1,17 @@
 #!name=拼多多打卡
-#!desc=由 ZenmoFeiShi 的 QX 脚本转换：每日 00:10 自动打卡。先打开拼多多 App 任意页面抓取登录凭证，之后自动运行。需开 MitM 并信任证书。
+#!desc=由 ZenmoFeiShi 的 QX 脚本转换：每日 08:18 自动打卡。先打开拼多多 App 任意页面抓取登录凭证，之后自动运行。需开 MitM 并信任证书。
 #!author=cloinhc
 #!tag=签到, 拼多多
 #!date=2026-12-19
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/87/59/ef/8759ef70-c24c-7779-dc29-56e3768f8ebf/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.jpg
-#!version=1.0.2
+#!version=1.0.3
 
 [Argument]
 getCK = switch,true,type=boolean,tag=获取 CK,desc=打开拼多多时抓取登录凭证；抓到后可关掉，签到照常
 
 [Script]
 request if ${url} ~= /^https:\/\/(m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\//i then script("https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/pdd-loon.js") with enable=${getCK}, timeout=10, tag="拼多多凭证抓取"
-cron "10 0 * * *" then script("https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/pdd-loon.js") with timeout=60, tag="拼多多打卡"
+cron "18 8 * * *" then script("https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/pdd-loon.js") with timeout=60, tag="拼多多打卡"
 
 [MitM]
 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com

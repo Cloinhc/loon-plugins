@@ -2,9 +2,9 @@
 #!desc = 拒绝 SNS 两个主机的全部连接，可能影响其他社交内容。替换旧版。
 #!author = nono、杏九（备份：cloinhc）
 #!original = 首页/我的精简部分来自 xingjiu29/Umetrip（规则参考 zirawell/Ad-Cleaner）
-#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg
 #!loon_version = 3.5.3(1014)
-#!date = 2026-12-17
+#!date = 2026-12-22
 #!tag = 去广告
 
 [Rule]

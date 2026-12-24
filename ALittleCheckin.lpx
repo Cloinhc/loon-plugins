@@ -1,0 +1,16 @@
+#!name=一点点奶茶签到
+#!desc=由 ZenmoFeiShi 的 QX 脚本转换：每日 08:38 自动签到、连签奖励核对与自动补签（仅消耗已有次数、不自动下单）。先打开一点点小程序「我的/签到」页抓取登录凭证（弹窗提示成功），之后自动运行。需开 MitM 并信任证书。
+#!author=cloinhc
+#!tag=签到, 一点点
+#!date=2026-12-24
+#!version=1.0.0
+
+[Argument]
+getCK = switch,true,type=boolean,tag=获取 CK,desc=打开一点点小程序时抓取登录凭证；抓到后可关掉，签到照常
+
+[Script]
+http-request ^https?:\/\/crmapi\.alittle-group\.cn\/ script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/alittle-loon.js, timeout=10, enable={getCK}, tag=一点点凭证抓取
+cron "38 8 * * *" script-path=https://raw.githubusercontent.com/Cloinhc/loon-plugins/main/alittle-loon.js, timeout=120, tag=一点点奶茶签到
+
+[MitM]
+hostname = crmapi.alittle-group.cn

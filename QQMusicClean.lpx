@@ -1,0 +1,12 @@
+#!name=QQ音乐去广告
+#!desc=去除QQ音乐开屏广告。纯规则方案，零脚本依赖：拦 c6.y.qq.com 广告下发接口、腾讯广告联盟与 SDK 上报域名。不影响听歌、歌词、下载。
+#!author=Marvis（备份：cloinhc）
+#!tag=去广告, QQ音乐
+#!date=2026-12-26
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/36/a3/9c36a3bf-36f8-beac-3ff4-eb0352093abd/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
+#!version=1.0.0
+
+[Rule]
+URL-REGEX,^https?://c6\.y\.qq\.com/tips/fcgi-bin/fcg_get_advert,REJECT
+DOMAIN-SUFFIX,szmg.qq.com,REJECT
+DOMAIN-SUFFIX,sdkreport.e.qq.com,REJECT

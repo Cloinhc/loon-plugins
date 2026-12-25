@@ -1,7 +1,8 @@
 // QQ音乐签到 Loon 适配层（cloinhc 转换自 ZenmoFeiShi QX 脚本，2026-12-26）
 var $prefs = {
   valueForKey: function (k) { return $persistentStore.read(k); },
-  setValueForKey: function (v, k) { return $persistentStore.write(v, k); }
+  setValueForKey: function (v, k) { return $persistentStore.write(v, k); },
+  removeValueForKey: function (k) { return $persistentStore.write(undefined, k); }
 };
 var $notify = function (title, subtitle, body) {
   $notification.post(title || "", subtitle || "", body || "");

@@ -4,7 +4,7 @@
 #!tag=签到, QQ音乐
 #!date=2026-12-26
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/36/a3/9c36a3bf-36f8-beac-3ff4-eb0352093abd/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
-#!version=1.0.0
+#!version=1.0.1
 
 [Argument]
 getCK = switch,true,type=boolean,tag=获取 CK,desc=打开 QQ 音乐金币签到页时抓取登录状态；抓到后可关掉，签到照常

@@ -1,11 +1,15 @@
-#!name = 航旅纵横精简 · SNS 域名拦截 V2
-#!desc = 拒绝 SNS 两个主机的全部连接，可能影响其他社交内容。替换旧版。
+#!name = 航旅纵横精简 1304
+#!desc = 精简首页、「我的」和航班详情。默认隐藏「更多出行服务」中的特色功能，包含客服、签证和保险入口。可在设置中恢复。保留原有 SNS 域名拦截，可能影响其他社交内容。请停用独立测试版。
 #!author = nono、杏九（备份：cloinhc）
 #!original = 首页/我的精简部分来自 xingjiu29/Umetrip（规则参考 zirawell/Ad-Cleaner）
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg
 #!loon_version=3.5.5
-#!date = 2026-12-22
+#!date = 2026-12-31
 #!tag = 去广告
+
+[Argument]
+# 关闭后重新打开航旅纵横可恢复这一组，其他精简规则继续生效。
+ume_hide_feature = switch,true,tag=隐藏特色功能
 
 [Rule]
 DOMAIN,sns.umetrip.com,REJECT
@@ -14,12 +18,12 @@ DOMAIN,sensors.umetrip.com.cn,REJECT
 DOMAIN,analytics.umetrip.com,REJECT
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native/ then reject
+request if ${url} ~= /^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native/ then reject(204)
 request if ${url} ~= /^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite/ then reject_dict(200)
 
 [Script]
 request if ${url} ~= /^https?:\/\/umeflightstatus\.umetrip\.com(?::443)?\/gateway\/api\/umetrip\/native\/?(?:\?|$)/i then script("https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/umetrip-req-rank-v2.js") with tag="Umetrip-req-rank-v2", timeout=10
-response if ${url} ~= /^https?:\/\/(bkclient|umerp|home|umehome|appmsg|airticket|hotel|train|car)\.umetrip\.com(\.cn)?(?::443)?\/gateway\/api\/umetrip\/native(?:\?.*)?$/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/umetrip-trim.js") with tag="Umetrip-home-my-trim", timeout=30, requires_body=true, binary_body_mode=true
+response if ${url} ~= /^https?:\/\/(bkclient|umerp|home|umehome|appmsg|airticket|hotel|train|car)\.umetrip\.com(\.cn)?(?::443)?\/gateway\/api\/umetrip\/native(?:\?.*)?$/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/umetrip-trim.js?v=1304", {${ume_hide_feature}}) with tag="Umetrip-home-my-1304", timeout=30, requires_body=true, binary_body_mode=true
 
 [Mitm]
 hostname = umeflightstatus.umetrip.com, umerp.umetrip.com, umerp.umetrip.com.cn, home.umetrip.com, bkclient.umetrip.com.cn, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, umehome.umetrip.com, appmsg.umetrip.com, airticket.umetrip.com, hotel.umetrip.com, train.umetrip.com, car.umetrip.com
